@@ -46,3 +46,19 @@ Open the local URL printed by Vite. Use `npm test` for model checks and `npm run
 Measure independent completion, time and unintended errors for all three tasks on phone and desktop. Check whether users understand the units, identify the completed dose, recover from negative input, and find PDF export without assistance. Collect satisfaction, motivation, confidence and frustration ratings using the same task protocol. No participant outcomes have been collected for this implementation.
 
 For a later three-version comparison, keep one repository, tag each evaluated commit and publish each build under its own Pages path with a simple version index. Preserve the existing V1 link and use separate storage keys so the same browser can open all versions independently.
+
+## Evaluation follow-up for publication
+
+SIM02 suggests providing more guidance on glucose units. The form now includes an example and connects the unit instructions to the input for assistive technology. SIM04 suggests making export easier to find. The print/PDF control stays visible as the user scrolls the preview.
+
+| Simulated measure | V1 | V2 |
+|---|---:|---:|
+| Independent completions, all tasks | 10/15 | 13/15 |
+| Median independent completion time, T1 | 27 s | 25 s |
+| Median independent completion time, T2 | 42 s | 37.5 s |
+| Median independent completion time, T3 | 58 s | 54 s |
+| Unintended errors, all tasks | 12 | 5 |
+
+These figures describe the simulated workbook rows and are planning examples for the next participant evaluation.
+
+[Simulated evaluation workbook](https://docs.google.com/spreadsheets/d/1REXJ5z769ZvUNnys1FD9-UWaqGN61u05Wc-zlazPp8A/edit)

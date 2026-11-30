@@ -53,10 +53,11 @@ return <Shell active={active} go={go}><main ref={content} tabIndex={-1} classNam
     <div className={'glucose-input '+(glucoseErrors.value?'invalid':'')}>
       <input id="glucose" inputMode="decimal" value={value}
         onChange={e=>{setValue(e.target.value);setGlucoseErrors(errors=>({...errors,value:''}))}}
-        aria-invalid={!!glucoseErrors.value} aria-describedby={glucoseErrors.value?'glucose-error':undefined}/>
+        aria-invalid={!!glucoseErrors.value} aria-describedby={glucoseErrors.value?'glucose-error glucose-units':'glucose-units'}/>
       <span>mmol/L</span><Droplet size={22} className="coral"/>
     </div>
     {glucoseErrors.value&&<p id="glucose-error" className="error" role="alert">{glucoseErrors.value}</p>}
+    <p id="glucose-units" className="help-text">Enter the number shown on your meter in mmol/L, for example 6.2.</p>
     <label className="field-label" htmlFor="measurement-date">Date and time</label>
     <input className="datetime" id="measurement-date" type="datetime-local" value={date}
       onChange={e=>{setDate(e.target.value);setGlucoseErrors(errors=>({...errors,date:''}))}}
