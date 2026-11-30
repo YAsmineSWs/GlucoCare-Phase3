@@ -1,0 +1,62 @@
+
+> glucocare@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: rejects invalid glucose and accepts unusual positive measurements
+ok 1 - rejects invalid glucose and accepts unusual positive measurements
+  ---
+  duration_ms: 0.927049
+  type: 'test'
+  ...
+# Subtest: dose recording updates only selected dose and prevents duplicate timestamp changes
+ok 2 - dose recording updates only selected dose and prevents duplicate timestamp changes
+  ---
+  duration_ms: 1.042402
+  type: 'test'
+  ...
+# Subtest: saved state survives reload; malformed storage falls back
+ok 3 - saved state survives reload; malformed storage falls back
+  ---
+  duration_ms: 1.366087
+  type: 'test'
+  ...
+# Subtest: fresh start has no accepted injections or completion timestamps
+ok 4 - fresh start has no accepted injections or completion timestamps
+  ---
+  duration_ms: 0.257496
+  type: 'test'
+  ...
+# Subtest: dose validation explains invalid inputs and requires scheduled amount
+ok 5 - dose validation explains invalid inputs and requires scheduled amount
+  ---
+  duration_ms: 0.237285
+  type: 'test'
+  ...
+# Subtest: Phase 3 reading recording preserves input data and prevents repeat IDs
+ok 6 - Phase 3 reading recording preserves input data and prevents repeat IDs
+  ---
+  duration_ms: 0.227461
+  type: 'test'
+  ...
+# Subtest: Phase 3 rejects invalid measurement dates and values
+ok 7 - Phase 3 rejects invalid measurement dates and values
+  ---
+  duration_ms: 0.25394
+  type: 'test'
+  ...
+# Subtest: Phase 3 storage namespace is separate from Output C
+ok 8 - Phase 3 storage namespace is separate from Output C
+  ---
+  duration_ms: 0.200381
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.088109
