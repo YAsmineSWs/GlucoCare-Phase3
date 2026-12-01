@@ -401,3 +401,45 @@ button:not(:disabled):active { transform: scale(.98); }
 .glucose-form.has-value-error label[for="glucose"] {
   color: #a52222;
 }
+
+/* Decorative motion plays briefly when the overview opens. */
+.today-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.today-hero::before,
+.today-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(120px, 26vw, 255px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #b7f8e1;
+  opacity: .1;
+  animation: hero-bubble 4.4s ease-in-out both;
+}
+.today-hero::before { top: -62%; right: -4%; }
+.today-hero::after {
+  bottom: -88%;
+  right: 10%;
+  opacity: .08;
+  animation-direction: reverse;
+}
+@keyframes hero-bubble {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14px, -11px); }
+}
+.brand-heart {
+  flex-shrink: 0;
+  transform-origin: center;
+  animation: brand-beat 1.55s ease-in-out 3;
+}
+.brand-heart path:last-of-type { stroke: #b42338; }
+@keyframes brand-beat {
+  0%, 30%, 55%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  43% { transform: scale(1.08); }
+}

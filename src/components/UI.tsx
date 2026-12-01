@@ -18,7 +18,7 @@ export function Shell({children,active,go}:{children:ReactNode;active:string;go:
   return (
     <div className="workspace">
       <div className="app-shell">
-        <div className="app-brand"><HeartPulse size={21} aria-hidden="true"/><span>GlucoCare</span></div>
+        <div className="app-brand"><HeartPulse className="brand-heart" size={21} aria-hidden="true"/><span>GlucoCare</span></div>
         {children}
         <nav aria-label="Main navigation">
           {tabs.map(({key,label,Icon})=>(
