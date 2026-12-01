@@ -30,7 +30,7 @@ jobs:
           path: version-3
       - uses: actions/checkout@v4
         with:
-          ref: phase3-v4
+          ref: 1a7b82a704213172f6ae676a0cef407fd925c887 # V4 public release
           path: version-4
       - uses: actions/setup-node@v4
         with:
