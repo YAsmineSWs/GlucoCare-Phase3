@@ -244,3 +244,136 @@ button:focus-visible, input:focus-visible, label:focus-within {
     background: white;
   }
 }
+
+/* Phase 3 V4 design and motion */
+:root {
+  --teal-action: #08717d;
+  --ocean: #0369a1;
+  --emerald-action: #067657;
+  --mint: #d1fae5;
+  --sky: #e0f2fe;
+  --surface: #f0f7f8;
+  --motion-ui: 180ms;
+  --motion-data: 520ms;
+  --ease-out: cubic-bezier(.2,.7,.25,1);
+}
+.app-shell { background: var(--surface); }
+.app-shell nav { box-shadow: 0 4px 16px #1632470a; }
+.today-dashboard { gap: clamp(10px, 1.6vw, 17px); }
+.today-hero {
+  display: grid;
+  gap: 7px;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: clamp(17px, 3vw, 26px);
+  color: white;
+  background: linear-gradient(120deg, #07577c, #066c70 64%, #077458);
+  box-shadow: 0 10px 23px #065f6519;
+}
+.today-hero h1 { color: white; font-size: clamp(29px, 5vw, 43px); }
+.today-hero p { color: #edfaff; }
+.today-hero .progress-track { margin-top: 4px; background: #ffffff46; }
+.today-hero .progress-track span { background: #a7f3d0; }
+.progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--mint);
+}
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--emerald-action);
+  transform-origin: left;
+  animation: fill-progress var(--motion-data) var(--ease-out) both;
+  transition: width var(--motion-data) var(--ease-out);
+}
+@keyframes fill-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.today-dashboard .overview-card { background: white; box-shadow: 0 4px 12px #16324708; }
+.overview-card .overview-value { color: #075681; }
+.schedule-overview .overview-value { color: #086449; }
+.schedule-overview .progress-track { margin-top: 6px; }
+.dashboard-actions button {
+  color: white;
+  border-color: transparent;
+  background: var(--teal-action);
+  box-shadow: 0 4px 10px #16324712;
+}
+.dashboard-actions button:nth-child(2) { background: var(--ocean); }
+.dashboard-actions button:nth-child(3) { background: var(--emerald-action); }
+.dashboard-actions button:hover { filter: brightness(.9); }
+.dashboard-actions svg { color: currentColor; }
+.dashboard-injection { border-left: 3px solid var(--teal-action); }
+.glucose-chart { margin: 0; min-width: 0; color: #075d91; }
+.glucose-chart svg { display: block; width: 100%; }
+.glucose-chart:not(.compact) svg { max-height: 220px; }
+.glucose-chart.compact { margin-top: 2px; }
+.glucose-chart.compact svg { max-height: 64px; }
+.glucose-chart.compact figcaption { font-size: 11px; }
+.chart-grid { stroke: #c8dbe7; stroke-dasharray: 4 4; }
+.chart-area { fill: var(--sky); animation: chart-fade var(--motion-data) var(--ease-out) both; }
+.chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: chart-draw var(--motion-data) var(--ease-out) both;
+}
+.chart-dot {
+  fill: white;
+  stroke: currentColor;
+  stroke-width: 2;
+  animation: chart-fade 260ms var(--ease-out) both;
+}
+@keyframes chart-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes chart-fade { from { opacity: .25; } to { opacity: 1; } }
+.dose-card { border-left: 3px solid #c5dbe5; }
+.dose-card.due-card { border-left-color: #a75a07; }
+.dose-card:has(.badge.taken) { border-left-color: var(--emerald-action); }
+.glucose-form .glucose-input:focus-within { border-color: var(--teal-action); }
+.report-document { padding: clamp(13px, 4vw, 30px); border-color: var(--border); }
+.report-document section { border-top: 1px solid var(--border); padding-top: 12px; }
+.report-document h3 { color: var(--navy); font-size: 15px; }
+.report-document .report-row { padding-block: 7px; }
+.export-controls { background: var(--surface); }
+.success-icon {
+  position: relative;
+  background: var(--mint);
+  color: #086449;
+  border-color: #eafaf2;
+}
+.recorded-check { animation: confirm-check 360ms var(--ease-out) both; }
+.recorded-syringe {
+  position: absolute;
+  right: -7px;
+  top: -5px;
+  color: var(--teal-action);
+  animation: confirm-syringe 440ms var(--ease-out) both;
+}
+@keyframes confirm-check {
+  from { transform: scale(.7); }
+  65% { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes confirm-syringe {
+  from { transform: translate(9px,-8px) rotate(12deg); opacity: .15; }
+  to { transform: translate(0,0) rotate(0); opacity: 1; }
+}
+.screen-enter { animation: stage-appear var(--motion-ui) var(--ease-out) both; }
+@keyframes stage-appear { from { opacity: .78; } to { opacity: 1; } }
+button { transition: background-color var(--motion-ui), transform var(--motion-ui), filter var(--motion-ui); }
+button:not(:disabled):active { transform: scale(.98); }
+.save-feedback, .reading-row.just-saved { animation: chart-fade var(--motion-ui) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  button:not(:disabled):active { transform: none; }
+}
+@media print {
+  .workspace { min-height: 0; }
+  .screen-enter { animation: none; }
+  .report-document { padding: 0; }
+}
