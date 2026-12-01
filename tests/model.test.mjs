@@ -9,7 +9,7 @@ test('dose validation explains invalid inputs and requires scheduled amount',()=
 
 test('Phase 3 reading recording preserves input data and prevents repeat IDs',()=>{const original=initialData();const r={id:'new',value:8.2,date:'2026-11-04T13:00'};const updated=recordReading(original,r);assert.equal(updated.readings.length,original.readings.length+1);assert.deepEqual(updated.readings[0],r);assert.equal(original.readings.length,3);assert.strictEqual(recordReading(updated,r),updated)});
 test('Phase 3 rejects invalid measurement dates and values',()=>{const data=initialData();for(const r of [{id:'bad',value:-1,date:'2026-11-04T13:00'},{id:'bad',value:7.4,date:'invalid'}])assert.strictEqual(recordReading(data,r),data);assert.ok(validateReadingDate(''));assert.equal(validateReadingDate('2026-11-04T13:00'),'')});
-test('Phase 3 storage namespace is separate from Output C',()=>{assert.equal(STORAGE_KEY,'glucocare-phase3-v2');assert.deepEqual(loadData({getItem:k=>['glucocare-v4','glucocare-phase3-v1'].includes(k)?JSON.stringify(recordDose(initialData(),'noon','2026-11-04T12:05')):null}),initialData())});
+test('Phase 3 storage namespace is separate from Output C',()=>{assert.equal(STORAGE_KEY,'glucocare-phase3-v3');assert.deepEqual(loadData({getItem:k=>['glucocare-v4','glucocare-phase3-v1','glucocare-phase3-v2'].includes(k)?JSON.stringify(recordDose(initialData(),'noon','2026-11-04T12:05')):null}),initialData())});
 
 test('reading validation reports independent value and date errors',()=>{
   const invalid=validateReadingFields('-5','');

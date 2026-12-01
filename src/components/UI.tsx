@@ -1,9 +1,31 @@
-import {useEffect,useState} from 'react';
-import {ArrowLeft,Check,Clock,AlertCircle,Home,CalendarDays,FileText,User,HeartPulse,Signal,Wifi,BatteryFull} from 'lucide-react';import type {ReactNode} from 'react';
+import {ArrowLeft,Check,Clock,AlertCircle,Home,CalendarDays,FileText,User,HeartPulse} from 'lucide-react';import type {ReactNode} from 'react';
 export function Card({children,className=''}:{children:ReactNode;className?:string}){return <section className={'card '+className}>{children}</section>}
-export function Button({children,onClick,secondary=false,disabled=false}:{children:ReactNode;onClick?:()=>void;secondary?:boolean;disabled?:boolean}){return <button disabled={disabled} onClick={onClick} className={'button '+(secondary?'secondary':'')}>{children}</button>}
+export function Button({children,onClick,secondary=false,disabled=false}:{children:ReactNode;onClick?:()=>void;secondary?:boolean;disabled?:boolean}){return <button type="button" disabled={disabled} onClick={onClick} className={'button '+(secondary?'secondary':'')}>{children}</button>}
 export function Badge({status}:{status:string}){const Icon=status==='Taken'?Check:status==='Due'?AlertCircle:Clock;return <span className={'badge '+status.toLowerCase()}><Icon size={12}/>{status==='Taken'?'Completed':status==='Upcoming'?'Scheduled':status}</span>}
-export function Header({title,back,subtitle}:{title:string;back?:()=>void;subtitle?:string}){return <header className="page-header">{back&&<button className="back icon-button" aria-label="Go back" onClick={back}><ArrowLeft size={23}/></button>}<h1>{title}</h1>{subtitle&&<p>{subtitle}</p>}</header>}
+export function Header({title,back,subtitle}:{title:string;back?:()=>void;subtitle?:string}){return <header className="page-header">{back&&<button type="button" className="back icon-button" aria-label="Go back" onClick={back}><ArrowLeft size={23}/></button>}<h1>{title}</h1>{subtitle&&<p>{subtitle}</p>}</header>}
 export function Success({title,children}:{title:string;children:ReactNode}){return <div className="success-view"><div className="success-icon"><Check size={42} strokeWidth={3}/></div><h1 tabIndex={-1}>{title}</h1><p role="status">{title==='Dose Recorded'?'Your insulin injection has been successfully recorded.':'Your glucose measurement has been saved.'}</p>{children}</div>}
-function MontrealClock(){const[now,setNow]=useState(()=>new Date());useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);const sync=()=>setNow(new Date());document.addEventListener('visibilitychange',sync);return()=>{window.clearInterval(timer);document.removeEventListener('visibilitychange',sync)}},[]);return <time dateTime={now.toISOString()} aria-label="Current time in Montréal">{new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit',hour12:false}).format(now)}</time>}
-export function Shell({children,active,go}:{children:ReactNode;active:string;go:(s:string)=>void}){return <div className="workspace"><div className="phone-wrap"><div className="phone"><div className="hardware-button one"/><div className="hardware-button two"/><div className="phone-screen"><div className="status-bar"><MontrealClock/><div className="dynamic-island"/><span className="status-icons"><Signal size={14}/><Wifi size={14}/><BatteryFull size={18}/></span></div><div className="app-brand"><HeartPulse size={17}/><span>GlucoCare</span></div>{children}<nav aria-label="Main navigation">{[['today','Today',Home],['schedule','Schedule',CalendarDays],['reports','Reports',FileText],['profile','Profile',User]].map(([key,label,Icon])=><button key={String(key)} onClick={()=>go(String(key))} className={active===key?'active':''} aria-current={active===key?'page':undefined}><Icon size={23}/><span>{String(label)}</span></button>)}</nav><div className="home-indicator"/></div></div></div></div>}
+const tabs = [
+  { key: 'today', label: 'Today', Icon: Home },
+  { key: 'schedule', label: 'Schedule', Icon: CalendarDays },
+  { key: 'reports', label: 'Reports', Icon: FileText },
+  { key: 'profile', label: 'Profile', Icon: User },
+];
+
+export function Shell({children,active,go}:{children:ReactNode;active:string;go:(screen:string)=>void}){
+  return (
+    <div className="workspace">
+      <div className="app-shell">
+        <div className="app-brand"><HeartPulse size={21} aria-hidden="true"/><span>GlucoCare</span></div>
+        {children}
+        <nav aria-label="Main navigation">
+          {tabs.map(({key,label,Icon})=>(
+            <button type="button" key={key} onClick={()=>go(key)}
+              className={active===key?'active':''} aria-current={active===key?'page':undefined}>
+              <Icon size={22} aria-hidden="true"/><span>{label}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}

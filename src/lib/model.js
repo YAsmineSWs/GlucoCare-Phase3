@@ -1,4 +1,4 @@
-export const STORAGE_KEY='glucocare-phase3-v2';
+export const STORAGE_KEY='glucocare-phase3-v3';
 export const initialData=()=>({doses:[{id:'morning',time:'8:00 AM',name:'Basal Insulin',units:18,status:'Due'},{id:'noon',time:'12:00 PM',name:'Rapid-Acting Insulin',units:6,status:'Upcoming'},{id:'evening',time:'6:00 PM',name:'Rapid-Acting Insulin',units:7,status:'Upcoming'},{id:'night',time:'10:00 PM',name:'Basal Insulin',units:18,status:'Upcoming'}],readings:[{id:'r1',value:7.4,date:'2026-11-03T12:30'},{id:'r2',value:6.2,date:'2026-11-03T07:30'},{id:'r3',value:6.8,date:'2026-11-02T12:30'}]});
 export function validateGlucose(raw){if(!raw.trim())return 'Enter a glucose value before saving.';if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw.trim())||!Number.isFinite(Number(raw)))return 'Enter a number, for example 6.2.';if(Number(raw)<0)return 'A glucose value cannot be negative. Enter a number greater than zero in mmol/L.';if(Number(raw)===0)return 'Enter a glucose value greater than zero.';return '';}
 export function recordDose(data,id,date){return {...data,doses:data.doses.map(d=>d.id===id&&d.status!=='Taken'?{...d,status:'Taken',completed:date}:d)};}
