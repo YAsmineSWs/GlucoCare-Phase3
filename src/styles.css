@@ -377,3 +377,27 @@ button:not(:disabled):active { transform: scale(.98); }
   .screen-enter { animation: none; }
   .report-document { padding: 0; }
 }
+
+/* Composite input fields show one focus indicator around the whole control. */
+.glucose-form .glucose-input:focus-within {
+  box-shadow: none;
+  outline: 3px solid #164e87;
+  outline-offset: 2px;
+}
+.glucose-form .glucose-input input:focus-visible { outline: none; }
+
+.glucose-form.has-value-error {
+  border-color: #c44545;
+  background: #fff4f4;
+}
+.glucose-form .glucose-input.invalid {
+  border-color: #a52222;
+  background: #ffe9e9;
+}
+.glucose-form .glucose-input.invalid:focus-within {
+  outline-color: #a52222;
+}
+.glucose-form .glucose-input.invalid :is(input, span, svg),
+.glucose-form.has-value-error label[for="glucose"] {
+  color: #a52222;
+}

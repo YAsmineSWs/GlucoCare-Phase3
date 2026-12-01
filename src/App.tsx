@@ -27,6 +27,13 @@ function log(d:Dose){
   go('dose');
 }
 const dose=data.doses.find(d=>d.id===selectedDose)!;const readings=[...data.readings].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));const latest=readings[0];
+function updateGlucose(raw:string){
+  const nextValue=raw.replace(',', '.');
+  if(!/^-?\d*(?:\.\d*)?$/.test(nextValue))return;
+  setValue(nextValue);
+  const message=Number(nextValue)<0?validateReadingFields(nextValue,date).value:'';
+  setGlucoseErrors(errors=>({...errors,value:message}));
+}
 function save(){
   const errors=validateReadingFields(value,date);
   setGlucoseErrors(errors);
@@ -50,11 +57,11 @@ return <Shell active={active} go={go}><main ref={content} tabIndex={-1} classNam
 {screen==='glucose'&&<>
   <Header title="Record Glucose Reading" back={back}/>
   {saved&&<p className="save-feedback" role="status"><Check size={18}/> Reading saved · {saved.value} mmol/L</p>}
-  <form className="card glucose-form" onSubmit={e=>{e.preventDefault();save()}} noValidate>
+  <form className={'card glucose-form '+(glucoseErrors.value?'has-value-error':'')} onSubmit={e=>{e.preventDefault();save()}} noValidate>
     <label className="field-label" htmlFor="glucose">Glucose reading (mmol/L)</label>
     <div className={'glucose-input '+(glucoseErrors.value?'invalid':'')}>
       <input id="glucose" inputMode="decimal" value={value}
-        onChange={e=>{setValue(e.target.value);setGlucoseErrors(errors=>({...errors,value:''}))}}
+        onChange={e=>updateGlucose(e.target.value)}
         aria-invalid={!!glucoseErrors.value} aria-describedby={glucoseErrors.value?'glucose-error glucose-units':'glucose-units'}/>
       <span>mmol/L</span><Droplet size={22} className="coral"/>
     </div>
