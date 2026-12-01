@@ -24,6 +24,10 @@ jobs:
         with:
           ref: phase3-v2
           path: version-2
+      - uses: actions/checkout@v4
+        with:
+          ref: phase3-v3
+          path: version-3
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,6 +35,7 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             version-2/package-lock.json
+            version-3/package-lock.json
       - run: npm ci
       - run: npm test
       - uses: actions/configure-pages@v5
@@ -42,6 +47,12 @@ jobs:
         working-directory: version-2
       - run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/v2/" --outDir ../dist/v2
         working-directory: version-2
+      - run: npm ci
+        working-directory: version-3
+      - run: npm test
+        working-directory: version-3
+      - run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/v3/" --outDir ../dist/v3
+        working-directory: version-3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
