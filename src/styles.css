@@ -443,3 +443,42 @@ button:not(:disabled):active { transform: scale(.98); }
   14% { transform: scale(1.15); }
   43% { transform: scale(1.08); }
 }
+
+/* White device frame for the V4 dashboard. */
+@media screen {
+  .workspace {
+    --device-gutter: clamp(10px, 2.5vw, 28px);
+    --device-bezel: clamp(7px, 1.3vw, 15px);
+    padding: var(--device-gutter);
+    background: radial-gradient(ellipse at top, #f7fbfc, #e6eff2);
+  }
+
+  .app-shell {
+    position: relative;
+    height: calc(100dvh - 2 * var(--device-gutter));
+    border: var(--device-bezel) solid #fff;
+    border-radius: clamp(30px, 4vw, 44px);
+    background-clip: padding-box;
+    box-shadow: 0 0 0 1px #c9d5dc, 0 3px 0 1px #d5dfe4,
+      0 14px 34px #16324726;
+  }
+
+  .app-shell::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--device-bezel) / -2);
+    left: 50%;
+    translate: -50% -50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #97aab7;
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .app-shell nav {
+      margin-inline: 6px;
+    }
+  }
+}
